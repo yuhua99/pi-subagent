@@ -68,6 +68,8 @@ interface SubagentExecution {
   steer(id: string, text: string): SubagentRun | { error: string };
   onAgentStart(): void;
   markSpawned(): void;
+  /** Resolves once the next running batch has delivered its result message; undefined when none run. */
+  nextBatchResult(): Promise<void> | undefined;
   shutdown(): Promise<void>;
 }
 
@@ -76,6 +78,7 @@ export function createSubagentExecution(
   getAgents: () => AgentConfig[],
 ): SubagentExecution {
   let hasSpawned = false;
+  const deliveries = new Set<Promise<void>>();
   let ui: SubagentExecutionContext["ui"] | undefined;
   let loader: Loader | undefined;
   const updateStatus = () => {
@@ -252,7 +255,7 @@ export function createSubagentExecution(
       }),
     );
 
-    batchPromise.then(
+    const delivery = batchPromise.then(
       (results) => {
         const successCount = results.filter((result) => isResultSuccess(result)).length;
         const summaries = results.map(
@@ -290,6 +293,9 @@ export function createSubagentExecution(
         );
       },
     );
+    deliveries.add(delivery);
+    const forget = () => deliveries.delete(delivery);
+    delivery.then(forget, forget);
 
     return {
       content: [
@@ -367,6 +373,9 @@ export function createSubagentExecution(
     },
     markSpawned() {
       hasSpawned = true;
+    },
+    nextBatchResult() {
+      return deliveries.size > 0 ? Promise.race(deliveries) : undefined;
     },
     async shutdown() {
       const entries = listRuns();

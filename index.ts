@@ -11,6 +11,7 @@ import { registerAgentsCommand } from "./agents/command.ts";
 import { createSubagentToggle } from "./agents/toggle.ts";
 import { createSubagentExecution } from "./execution/execution.ts";
 import { restoreRuns } from "./execution/run_history.ts";
+import { holdSettleForSubagents } from "./execution/settle_hold.ts";
 import { EXIT_ON_SETTLE_ENV } from "./execution/rex.ts";
 import { DISABLED_ENV } from "./execution/runner.ts";
 import {
@@ -38,6 +39,7 @@ export default function (pi: ExtensionAPI) {
   const execution = createSubagentExecution(pi, () => discoveredAgents);
 
   pi.on("session_shutdown", () => execution.shutdown());
+  holdSettleForSubagents(pi, () => execution.nextBatchResult());
 
   pi.on("session_start", async (_event, ctx) => {
     toggle.restoreFromBranch(ctx.sessionManager.getBranch());
