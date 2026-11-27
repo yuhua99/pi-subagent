@@ -11,7 +11,8 @@ const execFileAsync = promisify(execFile);
 /** Set on a task run's pi: it exits once the task settles, which is how rex reports completion. */
 export const EXIT_ON_SETTLE_ENV = "PI_SUBAGENT_EXIT_ON_SETTLE";
 
-const session = () => process.env.REX_SESSION!;
+/** A pane's full block id also names its session for `-s`. */
+const session = () => process.env.REX_BLOCK!;
 
 /** Each tab's last steer, so one steer's paste and Enter land before the next begins. */
 const steerQueues = new WeakMap<object, Promise<void>>();
@@ -31,7 +32,7 @@ async function rex(args: string[]): Promise<string> {
 }
 
 export const rexMultiplexer: Multiplexer = {
-  detect: () => Boolean(process.env.REX_SESSION),
+  detect: () => Boolean(process.env.REX_BLOCK),
 
   async openPi(opts) {
     const env = { ...opts.env };
