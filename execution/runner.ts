@@ -10,11 +10,7 @@ import type { AgentConfig } from "../agents.ts";
 import { attachRunSteer, getRun, notifyStatus, updateRun } from "./registry.ts";
 import type { Multiplexer, PiTab } from "./multiplexer.ts";
 import { findSessionFile, readTranscript } from "./transcript.ts";
-import {
-  type SingleResult,
-  getFinalAssistantMessage,
-  normalizeCompletedResult,
-} from "../types.ts";
+import { type SingleResult, getFinalAssistantMessage, normalizeCompletedResult } from "../types.ts";
 
 /** When set, this extension registers no tools; children get it for single-level delegation. */
 export const DISABLED_ENV = "PI_SUBAGENT_DISABLED";
@@ -199,7 +195,8 @@ export async function runAgent(opts: RunAgentOptions): Promise<SingleResult> {
     }
     if (!interrupt) {
       attachRunSteer(registryId, steer);
-      if ((await untilInterrupted(multiplexer.waitSettled(tab!))) === "closed") interrupt = "killed";
+      if ((await untilInterrupted(multiplexer.waitSettled(tab!))) === "closed")
+        interrupt = "killed";
     }
   } catch (error) {
     failure = errorMessage(error);

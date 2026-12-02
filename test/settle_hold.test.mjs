@@ -31,7 +31,10 @@ const deferred = () => {
 };
 
 const isPending = async (promise) =>
-  (await Promise.race([promise.then(() => false), new Promise((r) => setTimeout(() => r(true), 20))]));
+  await Promise.race([
+    promise.then(() => false),
+    new Promise((r) => setTimeout(() => r(true), 20)),
+  ]);
 
 test("settles immediately when no subagent batch runs", async () => {
   const hold = setup(() => undefined);

@@ -50,7 +50,6 @@ interface RunState extends SubagentRun {
   statusSubs: Set<() => void>;
 }
 
-
 const MAX_COMPLETED = 50;
 
 const running = new Map<string, RunState>();
