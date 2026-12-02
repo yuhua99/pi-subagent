@@ -17,14 +17,14 @@
     "typecheck": "oxlint --type-aware --type-check"
   },
   "devDependencies": {
-    "@earendil-works/pi-agent-core": "1.1.0",
-    "@earendil-works/pi-ai": "1.1.0",
-    "@earendil-works/pi-coding-agent": "1.1.0",
-    "@earendil-works/pi-tui": "1.1.0",
-    "@types/node": "^25.2.3",
-    "oxfmt": "^0.63.0",
-    "oxlint": "^1.69.0",
-    "oxlint-tsgolint": "^7.0.2001"
+    "@earendil-works/pi-agent-core": "1.7.0",
+    "@earendil-works/pi-ai": "1.7.0",
+    "@earendil-works/pi-coding-agent": "1.7.0",
+    "@earendil-works/pi-tui": "1.7.0",
+    "@types/node": "^26.6.11",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
+    "oxlint-tsgolint": "^7.0.2009"
   },
   "peerDependencies": {
     "@earendil-works/pi-agent-core": "*",
