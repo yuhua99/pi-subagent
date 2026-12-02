@@ -180,7 +180,7 @@ export async function runAgent(opts: RunAgentOptions): Promise<SingleResult> {
     if (!interrupt) {
       const opened = await multiplexer.openPi({
         cwd: opts.taskCwd ?? opts.cwd,
-        label: "[sub]",
+        label: `[${agent.name}]`,
         focus: false,
         name: `${agent.name}-${registryId}`,
         env: { [DISABLED_ENV]: "1" },
